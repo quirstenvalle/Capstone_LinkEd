@@ -3,21 +3,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:project/main.dart';
 
 void main() {
-  testWidgets('Get started screen exposes both roles', (
+  testWidgets('App opens a single role-detecting login screen', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text("How would you like to join?"), findsOneWidget);
-    expect(find.text("I'm a Student"), findsOneWidget);
-    expect(find.text("I'm a Tutor"), findsOneWidget);
-    expect(find.text("Log In"), findsOneWidget);
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(
+      find.text(
+        "One sign-in — we automatically identify your Student or Tutor account.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text("I'm a Student"), findsNothing);
+    expect(find.text("I'm a Tutor"), findsNothing);
+    expect(find.text("Sign In as Student"), findsNothing);
+    expect(find.text("Sign In as Tutor"), findsNothing);
   });
 
   testWidgets('Log In opens the shared role-detecting login design', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const MaterialApp(home: GetStartedPage()));
     await tester.ensureVisible(find.text("Log In"));
     await tester.tap(find.text("Log In"));
     await tester.pumpAndSettle();
@@ -47,14 +54,14 @@ void main() {
 
     expect(
       tester.getSize(find.byKey(const ValueKey("login-header"))).height,
-      181,
+      206,
     );
-    expect(tester.getTopLeft(find.text("Welcome Back")).dy, closeTo(131, 1));
-    expect(tester.getTopLeft(find.text("Sign In").first).dy, closeTo(209, 1));
+    expect(tester.getTopLeft(find.text("Welcome Back")).dy, closeTo(134, 1));
     expect(
-      tester.getTopLeft(find.widgetWithText(ElevatedButton, "Sign In")).dy,
-      closeTo(516, 8),
+      tester.getTopLeft(find.byKey(const ValueKey("login-card"))).dy,
+      closeTo(220, 1),
     );
+    expect(tester.getTopLeft(find.text("Sign In").first).dy, closeTo(244, 1));
   });
 
   testWidgets('Login uses the reference color palette', (
@@ -73,8 +80,8 @@ void main() {
     );
     final headerDecoration = header.decoration! as BoxDecoration;
     expect((headerDecoration.gradient! as LinearGradient).colors, [
-      primaryColor,
       primaryDarkColor,
+      primaryColor,
     ]);
     expect(tester.widget<Icon>(find.byIcon(Icons.school).first).color, primary);
 
@@ -83,7 +90,7 @@ void main() {
     );
     expect(
       (notice.decoration! as BoxDecoration).color,
-      const Color(0xFFE5EDF3),
+      const Color(0xFFE8ECFF),
     );
     expect(
       tester
@@ -141,5 +148,91 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(Dashboard), findsNothing);
+  });
+
+  testWidgets('Home content adapts to the student and tutor Figma screens', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: HomePage())),
+    );
+    expect(find.text('WEEKLY LEARNING GOAL'), findsOneWidget);
+    expect(find.text('My Classes'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: HomePage(userRole: 'tutor')),
+      ),
+    );
+    expect(find.text('Weekly Earnings'), findsOneWidget);
+    expect(find.text('My Classes'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Dashboard navigation adapts to phone and desktop widths', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Dashboard(userName: 'Maria', userRole: 'student'),
+      ),
+    );
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.byType(NavigationRail), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byIcon(Icons.search).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Search Tutors'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byIcon(Icons.calendar_month).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Your Sessions'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = const Size(768, 1024);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Dashboard(userName: 'Maria', userRole: 'student'),
+      ),
+    );
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.byType(NavigationRail), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = const Size(1280, 900);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Dashboard(userName: 'Maria', userRole: 'student'),
+      ),
+    );
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsNothing);
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Search Tutors'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Profile content reflects the authenticated user role', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
+    expect(find.text('Maria Clara'), findsOneWidget);
+    expect(find.text('Weekly Study Activity'), findsOneWidget);
+    expect(find.text('GCash •••• 4821'), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ProfilePage(userRole: 'tutor')),
+    );
+    expect(find.text('Juan Dela Cruz'), findsOneWidget);
+    expect(find.text('Available Payout'), findsOneWidget);
+    expect(find.text('Payout & Availability'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

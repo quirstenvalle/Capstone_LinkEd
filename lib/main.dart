@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
-// Professional Color Scheme
-const Color primaryColor = Color(0xFF004B8D); // LinkED Blue
-const Color primaryDarkColor = Color(0xFF003766); // Dark LinkED Blue
-const Color accentColor = Color(0xFF007A78); // Teal Accent
-const Color successColor = Color(0xFF059669); // Green
+// LinkED design tokens sampled from the Figma screens.
+const Color primaryColor = Color(0xFF344DB5);
+const Color primaryDarkColor = Color(0xFF17285F);
+const Color accentColor = Color(0xFF168C83);
+const Color successColor = Color(0xFF059B7A);
 const Color warningColor = Color(0xFFF59E0B); // Amber
-const Color backgroundColor = Color(0xFFF9FAFB); // Light Gray
+const Color backgroundColor = Color(0xFFF4F6FC);
 const Color surfaceColor = Colors.white;
-const Color textPrimaryColor = Color(0xFF111827); // Dark Gray
-const Color textSecondaryColor = Color(0xFF6B7280); // Medium Gray
-const Color borderColor = Color(0xFFE5E7EB); // Light Border
+const Color textPrimaryColor = Color(0xFF20263A);
+const Color textSecondaryColor = Color(0xFF697386);
+const Color borderColor = Color(0xFFDCE2EF);
 
 void main() {
   runApp(const MyApp());
@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         scaffoldBackgroundColor: backgroundColor,
         appBarTheme: const AppBarTheme(
-          backgroundColor: primaryColor,
+          backgroundColor: primaryDarkColor,
           elevation: 0,
           centerTitle: false,
           iconTheme: IconThemeData(color: Colors.white),
@@ -75,7 +75,7 @@ class MyApp extends StatelessWidget {
           hintStyle: const TextStyle(color: textSecondaryColor, fontSize: 14),
         ),
       ),
-      home: const GetStartedPage(),
+      home: const LoginPage(),
     );
   }
 }
@@ -686,7 +686,7 @@ class _TutorRegistrationPageState extends State<TutorRegistrationPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -914,7 +914,7 @@ class _TutorRegistrationPageState extends State<TutorRegistrationPage> {
                               }
                             : null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF004B8D),
+                          backgroundColor: primaryColor,
                           disabledBackgroundColor: Colors.grey[300],
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -1084,7 +1084,7 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -1216,7 +1216,7 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
                             }
                           : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF004B8D),
+                        backgroundColor: primaryColor,
                         disabledBackgroundColor: Colors.grey[300],
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -1290,7 +1290,7 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF004B8D), size: 28),
+              Icon(icon, color: primaryColor, size: 28),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -1340,9 +1340,7 @@ class _DocumentUploadPageState extends State<DocumentUploadPage> {
               ),
               onPressed: onTap,
               style: ElevatedButton.styleFrom(
-                backgroundColor: isUploaded
-                    ? Colors.green
-                    : const Color(0xFF004B8D),
+                backgroundColor: isUploaded ? Colors.green : primaryColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(6),
                 ),
@@ -1404,7 +1402,7 @@ class _VerificationPageState extends State<VerificationPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -1455,7 +1453,7 @@ class _VerificationPageState extends State<VerificationPage> {
                     ),
                     child: const Icon(
                       Icons.hourglass_empty,
-                      color: Color(0xFF004B8D),
+                      color: primaryColor,
                       size: 60,
                     ),
                   ),
@@ -1515,256 +1513,7 @@ class RoleSelectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      appBar: AppBar(
-        title: const Text("Sign In"),
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Header Section
-            Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [primaryColor, primaryDarkColor],
-                ),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 20),
-              child: Column(
-                children: [
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.95),
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 20,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.school,
-                      color: primaryColor,
-                      size: 44,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    "Welcome Back",
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    "Choose how you want to continue",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Role Selection Section
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Student Login Card
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LoginPage(),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: surfaceColor,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: borderColor, width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 64,
-                            height: 64,
-                            decoration: BoxDecoration(
-                              color: primaryColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: const Icon(
-                              Icons.book_outlined,
-                              color: primaryColor,
-                              size: 32,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
-                                Text(
-                                  "Sign In as Student",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: textPrimaryColor,
-                                  ),
-                                ),
-                                SizedBox(height: 6),
-                                Text(
-                                  "Access your learning dashboard",
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: textSecondaryColor,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: textSecondaryColor,
-                            size: 18,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Tutor Login Card
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LoginPage(),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: surfaceColor,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: borderColor, width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 64,
-                            height: 64,
-                            decoration: BoxDecoration(
-                              color: accentColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: const Icon(
-                              Icons.school_outlined,
-                              color: accentColor,
-                              size: 32,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
-                                Text(
-                                  "Sign In as Tutor",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: textPrimaryColor,
-                                  ),
-                                ),
-                                SizedBox(height: 6),
-                                Text(
-                                  "Manage your classes and earnings",
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: textSecondaryColor,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: textSecondaryColor,
-                            size: 18,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-
-                  // Info message
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: primaryColor.withOpacity(0.05),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: primaryColor.withOpacity(0.2)),
-                    ),
-                    child: const Text(
-                      "Select your role above to continue signing in to your account",
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: textSecondaryColor,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    return const LoginPage();
   }
 }
 
@@ -1836,453 +1585,580 @@ class _LoginPageState extends State<LoginPage> {
               Container(
                 key: const ValueKey("login-header"),
                 width: double.infinity,
-                height: 181,
+                height: 206,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [loginPrimary, primaryDarkColor],
+                    colors: [primaryDarkColor, loginPrimary],
                   ),
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(24),
                     bottomRight: Radius.circular(24),
                   ),
                 ),
-                padding: const EdgeInsets.only(top: 36, bottom: 10),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                clipBehavior: Clip.hardEdge,
+                child: Stack(
                   children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Icon(
-                        Icons.school,
-                        color: loginPrimary,
-                        size: 30,
+                    Positioned(
+                      top: -118,
+                      right: -54,
+                      child: _LoginHeaderRing(
+                        size: 250,
+                        color: Colors.white.withValues(alpha: 0.10),
                       ),
                     ),
-                    const SizedBox(height: 17),
-                    const Text(
-                      "LearnNow",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        height: 1,
+                    Positioned(
+                      top: -91,
+                      right: -28,
+                      child: _LoginHeaderRing(
+                        size: 196,
+                        color: Colors.white.withValues(alpha: 0.12),
                       ),
                     ),
-                    const Text(
-                      "Welcome Back",
-                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    Positioned(
+                      top: -64,
+                      right: -1,
+                      child: _LoginHeaderRing(
+                        size: 142,
+                        color: Colors.white.withValues(alpha: 0.14),
+                      ),
+                    ),
+                    Positioned(
+                      left: 28,
+                      bottom: 30,
+                      child: _LoginHeaderDots(color: Colors.white54),
+                    ),
+                    Positioned.fill(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 34),
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: const Icon(
+                              Icons.school,
+                              color: loginPrimary,
+                              size: 32,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          const Text(
+                            "LearnNow",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.w700,
+                              height: 1,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            "Welcome Back",
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: 28),
-                      const Text(
-                        "Sign In",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: loginTextPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        "Access your account to continue learning or teaching.",
-                        maxLines: 1,
-                        softWrap: false,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: loginTextSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        key: const ValueKey("login-role-notice"),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 24),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: Container(
+                        key: const ValueKey("login-card"),
+                        padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE5EDF3),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              color: loginPrimary,
-                              size: 17,
-                            ),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                "One sign-in — we automatically identify your Student or Tutor account.",
-                                maxLines: 2,
-                                overflow: TextOverflow.clip,
-                                style: TextStyle(
-                                  color: loginPrimary,
-                                  fontSize: 10,
-                                  height: 1.25,
-                                ),
-                              ),
+                          color: surfaceColor,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: borderColor),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(
+                                0xFF1D2D67,
+                              ).withValues(alpha: 0.08),
+                              blurRadius: 18,
+                              offset: const Offset(0, 7),
                             ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 24),
-
-                      const Text(
-                        "Email Address",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: loginTextPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 0),
-                      TextField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          hintText: "you@example.com",
-                          hintStyle: const TextStyle(color: loginHint),
-                          prefixIcon: const Icon(
-                            Icons.email_outlined,
-                            color: loginPrimary,
-                            size: 18,
-                          ),
-                          isDense: true,
-                          prefixIconConstraints: const BoxConstraints(
-                            minWidth: 36,
-                            minHeight: 40,
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(11),
-                            borderSide: const BorderSide(color: loginBorder),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(11),
-                            borderSide: const BorderSide(
-                              color: loginPrimary,
-                              width: 1.5,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 18),
-                      const Text(
-                        "Password",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: loginTextPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      TextField(
-                        controller: _passwordController,
-                        obscureText: _obscurePassword,
-                        decoration: InputDecoration(
-                          hintText: "Enter your password",
-                          hintStyle: const TextStyle(color: loginHint),
-                          prefixIcon: const Icon(
-                            Icons.lock_outline,
-                            color: loginPrimary,
-                            size: 18,
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscurePassword
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                              color: loginTextSecondary,
-                              size: 20,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _obscurePassword = !_obscurePassword;
-                              });
-                            },
-                            constraints: const BoxConstraints.tightFor(
-                              width: 40,
-                              height: 40,
-                            ),
-                            padding: EdgeInsets.zero,
-                            visualDensity: VisualDensity.compact,
-                          ),
-                          isDense: true,
-                          prefixIconConstraints: const BoxConstraints(
-                            minWidth: 36,
-                            minHeight: 40,
-                          ),
-                          suffixIconConstraints: const BoxConstraints(
-                            minWidth: 36,
-                            minHeight: 40,
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(11),
-                            borderSide: const BorderSide(color: loginBorder),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(11),
-                            borderSide: const BorderSide(
-                              color: loginPrimary,
-                              width: 1.5,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 9),
-
-                      // Remember Me & Forgot Password
-                      Row(
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Checkbox(
-                                value: _rememberMe,
-                                visualDensity: const VisualDensity(
-                                  horizontal: -3,
-                                  vertical: -3,
-                                ),
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                onChanged: (value) {
-                                  setState(() => _rememberMe = value ?? false);
-                                },
-                                activeColor: loginPrimary,
-                                side: const BorderSide(color: loginBorder),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Text(
+                              "Sign In",
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
+                                color: loginTextPrimary,
                               ),
-                              const Text(
-                                "Remember me",
-                                softWrap: false,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: loginTextSecondary,
-                                ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              "Access your account to continue learning or teaching.",
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.4,
+                                color: loginTextSecondary,
                               ),
-                            ],
-                          ),
-                          const Spacer(),
-                          SizedBox(
-                            width: 120,
-                            child: TextButton(
-                              onPressed: () {
-                                final resetEmailController =
-                                    TextEditingController(
-                                      text: _emailController.text,
-                                    );
-                                showDialog<void>(
-                                  context: context,
-                                  builder: (dialogContext) {
-                                    return AlertDialog(
-                                      title: const Text("Reset password"),
-                                      content: TextField(
-                                        controller: resetEmailController,
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        decoration: const InputDecoration(
-                                          labelText: "Email address",
-                                        ),
+                            ),
+                            const SizedBox(height: 14),
+                            Container(
+                              key: const ValueKey("login-role-notice"),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFE8ECFF),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.verified_user_outlined,
+                                    color: loginPrimary,
+                                    size: 18,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      "One sign-in — we automatically identify your Student or Tutor account.",
+                                      style: TextStyle(
+                                        color: loginPrimary,
+                                        fontSize: 12,
+                                        height: 1.25,
                                       ),
-                                      actions: [
-                                        TextButton(
-                                          onPressed: () =>
-                                              Navigator.pop(dialogContext),
-                                          child: const Text("Cancel"),
-                                        ),
-                                        ElevatedButton(
-                                          onPressed: () {
-                                            final email = resetEmailController
-                                                .text
-                                                .trim();
-                                            if (!email.contains("@") ||
-                                                !email.contains(".")) {
-                                              ScaffoldMessenger.of(
-                                                dialogContext,
-                                              ).showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    "Enter a valid email address",
-                                                  ),
-                                                ),
-                                              );
-                                              return;
-                                            }
-                                            Navigator.pop(dialogContext);
-                                            ScaffoldMessenger.of(
-                                              context,
-                                            ).showSnackBar(
-                                              const SnackBar(
-                                                content: Text(
-                                                  "If this account exists, reset instructions have been sent",
-                                                ),
-                                                backgroundColor: loginPrimary,
-                                              ),
-                                            );
-                                          },
-                                          child: const Text("Send link"),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                ).whenComplete(resetEmailController.dispose);
-                              },
-                              style: TextButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                                minimumSize: const Size(0, 32),
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              child: const Text(
-                                "Forgot Password?",
-                                softWrap: false,
-                                style: TextStyle(
-                                  fontSize: 12,
+                            ),
+                            const SizedBox(height: 22),
+
+                            const Text(
+                              "Email Address",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: loginTextPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            TextField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              decoration: InputDecoration(
+                                hintText: "you@example.com",
+                                hintStyle: const TextStyle(color: loginHint),
+                                prefixIcon: const Icon(
+                                  Icons.email_outlined,
                                   color: loginPrimary,
-                                  fontWeight: FontWeight.w600,
+                                  size: 18,
+                                ),
+                                isDense: true,
+                                prefixIconConstraints: const BoxConstraints(
+                                  minWidth: 36,
+                                  minHeight: 40,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                filled: true,
+                                fillColor: Colors.white,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(11),
+                                  borderSide: const BorderSide(
+                                    color: loginBorder,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(11),
+                                  borderSide: const BorderSide(
+                                    color: loginPrimary,
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-
-                      // Log In Button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 41,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            final email = _emailController.text.trim();
-                            final password = _passwordController.text;
-                            if (email.isEmpty || password.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text("Please fill all fields"),
-                                ),
-                              );
-                            } else if (!email.contains("@") ||
-                                !email.contains(".")) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text("Enter a valid email address"),
-                                ),
-                              );
-                            } else if (password.length < 6) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    "Password must be at least 6 characters",
-                                  ),
-                                ),
-                              );
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    "Login is not connected to an account service yet. Connect authentication to identify your role.",
-                                  ),
-                                ),
-                              );
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: loginPrimary,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                            const SizedBox(height: 18),
+                            const Text(
+                              "Password",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: loginTextPrimary,
+                              ),
                             ),
-                          ),
-                          child: const Text("Sign In"),
-                        ),
-                      ),
-                      const SizedBox(height: 27),
-
-                      // Sign Up Link
-                      Center(
-                        child: SizedBox(
-                          width: 180,
-                          child: Row(
-                            children: [
-                              SizedBox(
-                                width: 130,
-                                child: const Text(
-                                  "Don't have an account? ",
-                                  maxLines: 1,
-                                  softWrap: false,
-                                  style: TextStyle(
-                                    fontSize: 12,
+                            const SizedBox(height: 2),
+                            TextField(
+                              controller: _passwordController,
+                              obscureText: _obscurePassword,
+                              decoration: InputDecoration(
+                                hintText: "Enter your password",
+                                hintStyle: const TextStyle(color: loginHint),
+                                prefixIcon: const Icon(
+                                  Icons.lock_outline,
+                                  color: loginPrimary,
+                                  size: 18,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
                                     color: loginTextSecondary,
+                                    size: 20,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _obscurePassword = !_obscurePassword;
+                                    });
+                                  },
+                                  constraints: const BoxConstraints.tightFor(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  padding: EdgeInsets.zero,
+                                  visualDensity: VisualDensity.compact,
+                                ),
+                                isDense: true,
+                                prefixIconConstraints: const BoxConstraints(
+                                  minWidth: 36,
+                                  minHeight: 40,
+                                ),
+                                suffixIconConstraints: const BoxConstraints(
+                                  minWidth: 36,
+                                  minHeight: 40,
+                                ),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                filled: true,
+                                fillColor: Colors.white,
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(11),
+                                  borderSide: const BorderSide(
+                                    color: loginBorder,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(11),
+                                  borderSide: const BorderSide(
+                                    color: loginPrimary,
+                                    width: 1.5,
                                   ),
                                 ),
                               ),
-                              SizedBox(
-                                width: 50,
-                                child: TextButton(
-                                  onPressed: () {
-                                    Navigator.pushAndRemoveUntil(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const GetStartedPage(),
+                            ),
+                            const SizedBox(height: 13),
+
+                            // Remember Me & Forgot Password
+                            Row(
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Checkbox(
+                                      value: _rememberMe,
+                                      visualDensity: const VisualDensity(
+                                        horizontal: -3,
+                                        vertical: -3,
                                       ),
-                                      (route) => false,
-                                    );
-                                  },
-                                  style: TextButton.styleFrom(
-                                    padding: EdgeInsets.zero,
-                                    minimumSize: const Size(0, 32),
-                                    tapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  child: const Text(
-                                    "Sign Up",
-                                    softWrap: false,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: loginPrimary,
-                                      fontWeight: FontWeight.w600,
+                                      materialTapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      onChanged: (value) {
+                                        setState(
+                                          () => _rememberMe = value ?? false,
+                                        );
+                                      },
+                                      activeColor: loginPrimary,
+                                      side: const BorderSide(
+                                        color: loginBorder,
+                                      ),
+                                    ),
+                                    const Text(
+                                      "Remember me",
+                                      softWrap: false,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: loginTextSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const Spacer(),
+                                SizedBox(
+                                  width: 120,
+                                  child: TextButton(
+                                    onPressed: () {
+                                      final resetEmailController =
+                                          TextEditingController(
+                                            text: _emailController.text,
+                                          );
+                                      showDialog<void>(
+                                        context: context,
+                                        builder: (dialogContext) {
+                                          return AlertDialog(
+                                            title: const Text("Reset password"),
+                                            content: TextField(
+                                              controller: resetEmailController,
+                                              keyboardType:
+                                                  TextInputType.emailAddress,
+                                              decoration: const InputDecoration(
+                                                labelText: "Email address",
+                                              ),
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                  dialogContext,
+                                                ),
+                                                child: const Text("Cancel"),
+                                              ),
+                                              ElevatedButton(
+                                                onPressed: () {
+                                                  final email =
+                                                      resetEmailController.text
+                                                          .trim();
+                                                  if (!email.contains("@") ||
+                                                      !email.contains(".")) {
+                                                    ScaffoldMessenger.of(
+                                                      dialogContext,
+                                                    ).showSnackBar(
+                                                      const SnackBar(
+                                                        content: Text(
+                                                          "Enter a valid email address",
+                                                        ),
+                                                      ),
+                                                    );
+                                                    return;
+                                                  }
+                                                  Navigator.pop(dialogContext);
+                                                  ScaffoldMessenger.of(
+                                                    context,
+                                                  ).showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        "If this account exists, reset instructions have been sent",
+                                                      ),
+                                                      backgroundColor:
+                                                          loginPrimary,
+                                                    ),
+                                                  );
+                                                },
+                                                child: const Text("Send link"),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ).whenComplete(
+                                        resetEmailController.dispose,
+                                      );
+                                    },
+                                    style: TextButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      minimumSize: const Size(0, 32),
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    child: const Text(
+                                      "Forgot Password?",
+                                      softWrap: false,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: loginPrimary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
                                 ),
+                              ],
+                            ),
+                            const SizedBox(height: 14),
+
+                            // Log In Button
+                            SizedBox(
+                              width: double.infinity,
+                              height: 44,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  final email = _emailController.text.trim();
+                                  final password = _passwordController.text;
+                                  if (email.isEmpty || password.isEmpty) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text("Please fill all fields"),
+                                      ),
+                                    );
+                                  } else if (!email.contains("@") ||
+                                      !email.contains(".")) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          "Enter a valid email address",
+                                        ),
+                                      ),
+                                    );
+                                  } else if (password.length < 6) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          "Password must be at least 6 characters",
+                                        ),
+                                      ),
+                                    );
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          "Login is not connected to an account service yet. Connect authentication to identify your role.",
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: loginPrimary,
+                                  foregroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: const Text("Sign In"),
                               ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(height: 27),
+
+                            // Sign Up Link
+                            Center(
+                              child: SizedBox(
+                                width: 180,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 130,
+                                      child: const Text(
+                                        "Don't have an account? ",
+                                        maxLines: 1,
+                                        softWrap: false,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: loginTextSecondary,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 50,
+                                      child: TextButton(
+                                        onPressed: () {
+                                          Navigator.pushAndRemoveUntil(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const GetStartedPage(),
+                                            ),
+                                            (route) => false,
+                                          );
+                                        },
+                                        style: TextButton.styleFrom(
+                                          padding: EdgeInsets.zero,
+                                          minimumSize: const Size(0, 32),
+                                          tapTargetSize:
+                                              MaterialTapTargetSize.shrinkWrap,
+                                        ),
+                                        child: const Text(
+                                          "Sign Up",
+                                          softWrap: false,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: loginPrimary,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LoginHeaderRing extends StatelessWidget {
+  final double size;
+  final Color color;
+
+  const _LoginHeaderRing({required this.size, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: color),
+      ),
+    );
+  }
+}
+
+class _LoginHeaderDots extends StatelessWidget {
+  final Color color;
+
+  const _LoginHeaderDots({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: List.generate(
+        3,
+        (row) => Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Row(
+            children: List.generate(
+              5 - row,
+              (column) => Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: Container(
+                  width: 3,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 1 - column * 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -2314,66 +2190,151 @@ class _DashboardState extends State<Dashboard> {
         const SearchPage(),
         const SessionsPage(),
         const MessagingPage(),
-        const ProfilePage(),
+        const ProfilePage(userRole: 'student'),
       ];
     } else {
       _pages = [
         HomePage(userRole: widget.userRole),
         const MessagingPage(),
         const CallsPage(),
-        const ProfilePage(),
+        ProfilePage(userRole: widget.userRole),
       ];
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      body: _pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() => _currentIndex = index);
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: surfaceColor,
-        selectedItemColor: primaryColor,
-        unselectedItemColor: textSecondaryColor,
-        elevation: 8,
-        items: widget.userRole == 'student'
-            ? const [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.search),
-                  label: 'Search',
+    final isStudent = widget.userRole == 'student';
+    final items = isStudent
+        ? const [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_month),
+              label: 'Sessions',
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Chat'),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          ]
+        : const [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.message),
+              label: 'Messages',
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.call), label: 'Calls'),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          ];
+    final destinations = isStudent
+        ? const [
+            NavigationRailDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: Text('Home'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.search),
+              label: Text('Search'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.calendar_month_outlined),
+              selectedIcon: Icon(Icons.calendar_month),
+              label: Text('Sessions'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.message_outlined),
+              selectedIcon: Icon(Icons.message),
+              label: Text('Chat'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: Text('Profile'),
+            ),
+          ]
+        : const [
+            NavigationRailDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: Text('Home'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.message_outlined),
+              selectedIcon: Icon(Icons.message),
+              label: Text('Messages'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.call_outlined),
+              selectedIcon: Icon(Icons.call),
+              label: Text('Calls'),
+            ),
+            NavigationRailDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: Text('Profile'),
+            ),
+          ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useRail = constraints.maxWidth >= 850;
+        if (useRail) {
+          return Scaffold(
+            backgroundColor: backgroundColor,
+            body: Row(
+              children: [
+                NavigationRail(
+                  extended: constraints.maxWidth >= 1100,
+                  selectedIndex: _currentIndex,
+                  onDestinationSelected: (index) {
+                    setState(() => _currentIndex = index);
+                  },
+                  destinations: destinations,
+                  backgroundColor: surfaceColor,
+                  selectedIconTheme: const IconThemeData(color: primaryColor),
+                  unselectedIconTheme: const IconThemeData(
+                    color: textSecondaryColor,
+                  ),
+                  selectedLabelTextStyle: const TextStyle(
+                    color: primaryColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  unselectedLabelTextStyle: const TextStyle(
+                    color: textSecondaryColor,
+                  ),
+                  indicatorColor: const Color(0xFFE8ECFF),
                 ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.calendar_month),
-                  label: 'Sessions',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.message),
-                  label: 'Chat',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ]
-            : const [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.message),
-                  label: 'Messages',
-                ),
-                BottomNavigationBarItem(icon: Icon(Icons.call), label: 'Calls'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
+                const VerticalDivider(width: 1, color: borderColor),
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1440),
+                      child: _pages[_currentIndex],
+                    ),
+                  ),
                 ),
               ],
-      ),
+            ),
+          );
+        }
+
+        return Scaffold(
+          backgroundColor: backgroundColor,
+          body: _pages[_currentIndex],
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: _currentIndex,
+            onTap: (index) {
+              setState(() => _currentIndex = index);
+            },
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: surfaceColor,
+            selectedItemColor: primaryColor,
+            unselectedItemColor: textSecondaryColor,
+            elevation: 8,
+            items: items,
+          ),
+        );
+      },
     );
   }
 }
@@ -2385,44 +2346,994 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTutor = userRole == 'tutor';
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: primaryColor,
-          floating: true,
-          title: const Text(
-            'LearnNow',
-            style: TextStyle(fontWeight: FontWeight.w700),
+          backgroundColor: primaryDarkColor,
+          flexibleSpace: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [primaryDarkColor, primaryColor],
+              ),
+            ),
           ),
-          centerTitle: false,
+          automaticallyImplyLeading: false,
+          floating: true,
+          toolbarHeight: 72,
+          titleSpacing: 16,
+          title: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.16),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.school_outlined,
+                  color: Colors.white,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      isTutor ? 'Tutor Workspace' : 'Welcome back, Maria',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      isTutor ? 'My Classes' : 'Find a Tutor',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _buildHeaderAction(Icons.dark_mode_outlined),
+              const SizedBox(width: 8),
+              _buildHeaderAction(Icons.notifications_none_rounded),
+            ],
+          ),
           elevation: 0,
         ),
-        SliverPadding(
-          padding: const EdgeInsets.all(20),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              const SizedBox(height: 8),
-              Text(
-                userRole == 'tutor' ? 'My Classes' : 'Find a Tutor',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimaryColor,
-                  letterSpacing: -0.5,
-                ),
+        SliverLayoutBuilder(
+          builder: (context, constraints) {
+            final sidePadding = constraints.crossAxisExtent > 900
+                ? (constraints.crossAxisExtent - 900) / 2 + 16
+                : 16.0;
+            return SliverPadding(
+              padding: EdgeInsets.fromLTRB(sidePadding, 16, sidePadding, 24),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  if (isTutor)
+                    ..._buildTutorOverview(context)
+                  else
+                    ..._buildStudentOverview(context),
+                ]),
               ),
-              const SizedBox(height: 20),
-              ...List.generate(
-                4,
-                (index) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: _buildTutorCard(context, index),
-                ),
-              ),
-            ]),
-          ),
+            );
+          },
         ),
       ],
+    );
+  }
+
+  Widget _buildHeaderAction(IconData icon) {
+    return Container(
+      width: 34,
+      height: 34,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: Colors.white, size: 18),
+    );
+  }
+
+  List<Widget> _buildStudentOverview(BuildContext context) {
+    return [
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: surfaceColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor),
+          boxShadow: [
+            BoxShadow(
+              color: primaryDarkColor.withValues(alpha: 0.05),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'WEEKLY LEARNING GOAL',
+                    style: TextStyle(
+                      color: textSecondaryColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF3D6),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Text(
+                    '🔥 3-Day Streak',
+                    style: TextStyle(
+                      color: Color(0xFF9A5A00),
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              '4.5 / 6.0 hrs',
+              style: TextStyle(
+                color: textPrimaryColor,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: const LinearProgressIndicator(
+                value: 0.75,
+                minHeight: 7,
+                backgroundColor: Color(0xFFE7EAF5),
+                valueColor: AlwaysStoppedAnimation<Color>(primaryColor),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                Text(
+                  '75% of weekly target',
+                  style: TextStyle(fontSize: 11, color: textSecondaryColor),
+                ),
+                Text(
+                  '12 sessions completed',
+                  style: TextStyle(fontSize: 11, color: textSecondaryColor),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [primaryDarkColor, primaryColor],
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'UP NEXT • TODAY 4:00 PM',
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+              ),
+            ),
+            const SizedBox(height: 7),
+            const Text(
+              'Calculus with Miguel Santos',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'Live video lesson',
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Payments are not connected to an account service yet.',
+                        ),
+                      ),
+                    );
+                  },
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  child: const Text('Pay'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const VideoCallPage(tutorName: 'Miguel Santos'),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: primaryColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    minimumSize: const Size(0, 34),
+                  ),
+                  child: const Text('Join'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Row(
+        children: [
+          _buildQuickAction(
+            context,
+            icon: Icons.event_available_outlined,
+            label: 'Book 1-on-1',
+            color: primaryColor,
+            route: const SearchPage(),
+          ),
+          const SizedBox(width: 8),
+          _buildQuickAction(
+            context,
+            icon: Icons.bolt_rounded,
+            label: 'Instant Help',
+            color: accentColor,
+            route: const SearchPage(),
+          ),
+          const SizedBox(width: 8),
+          _buildQuickAction(
+            context,
+            icon: Icons.menu_book_outlined,
+            label: 'Study Notes',
+            color: warningColor,
+            route: const SessionsPage(),
+          ),
+        ],
+      ),
+      const SizedBox(height: 16),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: ['All Tutors', 'Calculus', 'Accounting', 'Physics']
+            .map(
+              (label) => ActionChip(
+                label: Text(label),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SearchPage()),
+                  );
+                },
+                backgroundColor: label == 'All Tutors'
+                    ? primaryDarkColor
+                    : surfaceColor,
+                side: BorderSide(color: borderColor),
+                labelStyle: TextStyle(
+                  color: label == 'All Tutors'
+                      ? Colors.white
+                      : textPrimaryColor,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+                visualDensity: VisualDensity.compact,
+              ),
+            )
+            .toList(),
+      ),
+      const SizedBox(height: 18),
+      Row(
+        children: [
+          const Expanded(
+            child: Text(
+              'Featured Mentor',
+              style: TextStyle(
+                color: textPrimaryColor,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: Size.zero,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SearchPage()),
+              );
+            },
+            child: const Text('See all'),
+          ),
+        ],
+      ),
+      _buildFeaturedMentor(context),
+      const SizedBox(height: 16),
+      const Text(
+        'Recommended for You',
+        style: TextStyle(
+          color: textPrimaryColor,
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: 10),
+      ...List.generate(
+        2,
+        (index) => Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: _buildTutorCard(context, index),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _buildTutorOverview(BuildContext context) {
+    return [
+      Row(
+        children: [
+          _buildTutorMetric('This Week', '₱12,450'),
+          const SizedBox(width: 8),
+          _buildTutorMetric('Rating', '4.9 ★'),
+          const SizedBox(width: 8),
+          _buildTutorMetric('Taught', '18h'),
+        ],
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: surfaceColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Weekly Earnings',
+                  style: TextStyle(
+                    color: textPrimaryColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  '+14% vs last wk',
+                  style: TextStyle(
+                    color: successColor,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 72,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (final value in [0.45, 0.62, 0.92, 0.65, 0.78, 0.42, 0.3])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: FractionallySizedBox(
+                          heightFactor: value,
+                          alignment: Alignment.bottomCenter,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: value == 0.92
+                                  ? primaryColor
+                                  : const Color(0xFFE8ECF8),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Text(
+                  'M',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'T',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'W',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'T',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'F',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'S',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+                Text(
+                  'S',
+                  style: TextStyle(fontSize: 10, color: textSecondaryColor),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [primaryDarkColor, primaryColor],
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'NEXT UP • TODAY 4:00 PM',
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Calculus with Maria Santos',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              '45 min · Screen share & PDF ready',
+              style: TextStyle(color: Colors.white70, fontSize: 11),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              height: 38,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const VideoCallPage(tutorName: 'Maria Santos'),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.screen_share_outlined, size: 16),
+                label: const Text('Start & Share Screen'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: primaryColor,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 18),
+      const Text(
+        "Today's Schedule",
+        style: TextStyle(
+          color: textPrimaryColor,
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      const SizedBox(height: 10),
+      _buildScheduleRow(
+        '4:00 PM',
+        'Maria Santos',
+        'Calculus • Derivatives',
+        '45m',
+      ),
+      const SizedBox(height: 8),
+      _buildScheduleRow(
+        '6:30 PM',
+        'David Lim',
+        'Accounting • Ledger Review',
+        '60m',
+      ),
+      const SizedBox(height: 18),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            'Active Students',
+            style: TextStyle(
+              color: textPrimaryColor,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            '2 Active',
+            style: TextStyle(color: textSecondaryColor, fontSize: 11),
+          ),
+        ],
+      ),
+      const SizedBox(height: 10),
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: surfaceColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                CircleAvatar(
+                  radius: 21,
+                  backgroundColor: Color(0xFFE8ECFF),
+                  child: Icon(Icons.person_outline, color: primaryColor),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'David Lim',
+                        style: TextStyle(
+                          color: textPrimaryColor,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'BS Accountancy • 6/8 sessions',
+                        style: TextStyle(
+                          color: textSecondaryColor,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  '₱300/hr',
+                  style: TextStyle(
+                    color: primaryColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const ChatPage(chatWith: 'David Lim'),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.message_outlined, size: 15),
+                    label: const Text('Message'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const VideoCallPage(tutorName: 'David Lim'),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.call_outlined, size: 15),
+                    label: const Text('Start Call'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Widget _buildQuickAction(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required Color color,
+    required Widget route,
+  }) {
+    return Expanded(
+      child: InkWell(
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => route),
+        ),
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          height: 78,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          decoration: BoxDecoration(
+            color: surfaceColor,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: borderColor),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color, size: 21),
+              const SizedBox(height: 7),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: textPrimaryColor,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFeaturedMentor(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor),
+        boxShadow: [
+          BoxShadow(
+            color: primaryDarkColor.withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 27,
+                backgroundColor: Color(0xFFE8ECFF),
+                child: Icon(
+                  Icons.person_outline,
+                  color: primaryColor,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            'Miguel Santos',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: textPrimaryColor,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 4),
+                        Icon(Icons.verified, color: primaryColor, size: 15),
+                      ],
+                    ),
+                    Text(
+                      'BS Applied Physics • Replies in <5m',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: textSecondaryColor, fontSize: 10),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      '⭐ 4.9  ·  142 sessions',
+                      style: TextStyle(
+                        color: textPrimaryColor,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                '₱320',
+                style: TextStyle(
+                  color: primaryColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Specializes in Engineering Calculus, Mechanics, and interactive screen-share problem walkthroughs.',
+            style: TextStyle(
+              color: textSecondaryColor,
+              fontSize: 11,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  "Today's Slots",
+                  style: TextStyle(
+                    color: textSecondaryColor,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              _slotBadge('4:00 PM'),
+              const SizedBox(width: 6),
+              _slotBadge('6:30 PM'),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TutorProfilePage(
+                          name: 'Miguel Santos',
+                          role: 'BS Applied Physics',
+                          subjects: ['Calculus', 'Mechanics'],
+                          rating: 4.9,
+                          price: '₱320',
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text('Book Session'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const ChatPage(chatWith: 'Miguel Santos'),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.chat_bubble_outline, size: 15),
+                  label: const Text('Message'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTutorMetric(String label, String value) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+        decoration: BoxDecoration(
+          color: surfaceColor,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: borderColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: textSecondaryColor, fontSize: 10),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: primaryDarkColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildScheduleRow(
+    String time,
+    String name,
+    String detail,
+    String duration,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: borderColor),
+      ),
+      child: Row(
+        children: [
+          Text(
+            time,
+            style: const TextStyle(
+              color: primaryColor,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: const TextStyle(
+                    color: textPrimaryColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  detail,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: textSecondaryColor,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            duration,
+            style: const TextStyle(color: textSecondaryColor, fontSize: 10),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _slotBadge(String time) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF4F6FC),
+        border: Border.all(color: borderColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        time,
+        style: const TextStyle(
+          color: textPrimaryColor,
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 
@@ -2844,118 +3755,129 @@ class _SearchPageState extends State<SearchPage> {
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(title: const Text('Search Tutors'), elevation: 0),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Search Bar
-              TextField(
-                controller: _searchController,
-                decoration: InputDecoration(
-                  hintText: 'Search by name or subject...',
-                  prefixIcon: const Icon(Icons.search, color: primaryColor),
-                  suffixIcon: _searchController.text.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() {});
-                          },
-                        )
-                      : null,
-                ),
-                onChanged: (value) {
-                  setState(() {});
-                },
-              ),
-              const SizedBox(height: 24),
-              // Filters
-              const Text(
-                'Filter by',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimaryColor,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildFilterChip('Highly Rated'),
-                  _buildFilterChip('Budget-Friendly'),
-                  _buildFilterChip('Expert'),
-                ],
-              ),
-              const SizedBox(height: 24),
-              // Results
-              const Text(
-                'Tutors',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimaryColor,
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (results.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 24),
-                  child: Center(
-                    child: Text(
-                      "No tutors match your search",
-                      style: TextStyle(color: textSecondaryColor),
+                  // Search Bar
+                  TextField(
+                    controller: _searchController,
+                    decoration: InputDecoration(
+                      hintText: 'Search by name or subject...',
+                      prefixIcon: const Icon(Icons.search, color: primaryColor),
+                      suffixIcon: _searchController.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {});
+                              },
+                            )
+                          : null,
+                    ),
+                    onChanged: (value) {
+                      setState(() {});
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                  // Filters
+                  const Text(
+                    'Filter by',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: textPrimaryColor,
                     ),
                   ),
-                ),
-              ...results.map((tutor) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: surfaceColor,
-                      border: Border.all(color: borderColor),
-                      borderRadius: BorderRadius.circular(12),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _buildFilterChip('Highly Rated'),
+                      _buildFilterChip('Budget-Friendly'),
+                      _buildFilterChip('Expert'),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  // Results
+                  const Text(
+                    'Tutors',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: textPrimaryColor,
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                  ),
+                  const SizedBox(height: 12),
+                  if (results.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Center(
+                        child: Text(
+                          "No tutors match your search",
+                          style: TextStyle(color: textSecondaryColor),
+                        ),
+                      ),
+                    ),
+                  ...results.map((tutor) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: surfaceColor,
+                          border: Border.all(color: borderColor),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              tutor['name'] as String,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: textPrimaryColor,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    tutor['name'] as String,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      color: textPrimaryColor,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    "${tutor['subject']}  •  ${tutor['rating']}  •  ₱${tutor['price']}/hr",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: textSecondaryColor,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(height: 3),
-                            Text(
-                              "${tutor['subject']}  •  ${tutor['rating']}  •  ₱${tutor['price']}/hr",
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: textSecondaryColor,
-                              ),
+                            const Icon(
+                              Icons.arrow_forward_ios,
+                              color: textSecondaryColor,
+                              size: 16,
                             ),
                           ],
                         ),
-                        const Icon(
-                          Icons.arrow_forward_ios,
-                          color: textSecondaryColor,
-                          size: 16,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }).toList(),
-            ],
+                      ),
+                    );
+                  }).toList(),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -2994,69 +3916,92 @@ class SessionsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(title: const Text('Your Sessions'), elevation: 0),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Upcoming
-              const Text(
-                'Upcoming',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimaryColor,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: surfaceColor,
-                  border: Border.all(color: borderColor),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Upcoming
+                  const Text(
+                    'Upcoming',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: textPrimaryColor,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: surfaceColor,
+                      border: Border.all(color: borderColor),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: primaryColor.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Text(
-                                'UPCOMING',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: primaryColor,
-                                  letterSpacing: 0.5,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: primaryColor.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: const Text(
+                                    'UPCOMING',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: primaryColor,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Miguel Santos',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: textPrimaryColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                const Text(
+                                  'Calculus',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: textSecondaryColor,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Miguel Santos',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: textPrimaryColor,
-                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.access_time,
+                              color: textSecondaryColor,
+                              size: 16,
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(width: 6),
                             const Text(
-                              'Calculus',
+                              'Today, 4:00 PM',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: textSecondaryColor,
@@ -3064,99 +4009,99 @@ class SessionsPage extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.access_time,
-                          color: textSecondaryColor,
-                          size: 16,
-                        ),
-                        const SizedBox(width: 6),
-                        const Text(
-                          'Today, 4:00 PM',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: textSecondaryColor,
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 40,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryColor,
+                            ),
+                            child: const Text('CJ Join Session'),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: primaryColor,
-                        ),
-                        child: const Text('CJ Join Session'),
-                      ),
+                  ),
+                  const SizedBox(height: 28),
+                  // Completed
+                  const Text(
+                    'Completed',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: textPrimaryColor,
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 28),
-              // Completed
-              const Text(
-                'Completed',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: textPrimaryColor,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: surfaceColor,
-                  border: Border.all(color: borderColor),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: surfaceColor,
+                      border: Border.all(color: borderColor),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: successColor.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Text(
-                                'COMPLETED',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: successColor,
-                                  letterSpacing: 0.5,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: successColor.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: const Text(
+                                    'COMPLETED',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: successColor,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Sarah Reyes',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: textPrimaryColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                const Text(
+                                  'Creative Writing',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: textSecondaryColor,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              'Sarah Reyes',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: textPrimaryColor,
-                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.calendar_today,
+                              color: textSecondaryColor,
+                              size: 16,
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(width: 6),
                             const Text(
-                              'Creative Writing',
+                              'Jan 19, 2:30 PM',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: textSecondaryColor,
@@ -3164,42 +4109,24 @@ class SessionsPage extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.calendar_today,
-                          color: textSecondaryColor,
-                          size: 16,
-                        ),
-                        const SizedBox(width: 6),
-                        const Text(
-                          'Jan 19, 2:30 PM',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: textSecondaryColor,
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 40,
+                          child: OutlinedButton(
+                            onPressed: () {},
+                            style: OutlinedButton.styleFrom(
+                              side: const BorderSide(color: primaryColor),
+                            ),
+                            child: const Text('Rate Tutor'),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: OutlinedButton(
-                        onPressed: () {},
-                        style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: primaryColor),
-                        ),
-                        child: const Text('Rate Tutor'),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -3278,93 +4205,98 @@ class _MessagingPageState extends State<MessagingPage> {
                 ],
               ),
             )
-          : ListView.builder(
-              itemCount: conversations.length,
-              itemBuilder: (context, index) {
-                final conversation = conversations[index];
-                return Container(
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  child: ListTile(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              ChatPage(chatWith: conversation['name']),
-                        ),
-                      );
-                    },
-                    leading: Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(
-                        color: primaryColor.withOpacity(0.1),
-                        shape: BoxShape.circle,
+          : Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 900),
+                child: ListView.builder(
+                  itemCount: conversations.length,
+                  itemBuilder: (context, index) {
+                    final conversation = conversations[index];
+                    return Container(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
                       ),
-                      child: Center(
-                        child: Text(
-                          conversation['name'].substring(0, 1),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 18,
-                            color: primaryColor,
-                          ),
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      conversation['name'],
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                        color: textPrimaryColor,
-                      ),
-                    ),
-                    subtitle: Text(
-                      conversation['lastMessage'],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: textSecondaryColor,
-                      ),
-                    ),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          conversation['time'],
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: textSecondaryColor,
-                          ),
-                        ),
-                        if (conversation['unread'] > 0)
-                          Container(
-                            margin: const EdgeInsets.only(top: 6),
-                            padding: const EdgeInsets.all(6),
-                            decoration: const BoxDecoration(
-                              color: primaryColor,
-                              shape: BoxShape.circle,
+                      child: ListTile(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  ChatPage(chatWith: conversation['name']),
                             ),
+                          );
+                        },
+                        leading: Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: primaryColor.withOpacity(0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
                             child: Text(
-                              '${conversation['unread']}',
+                              conversation['name'].substring(0, 1),
                               style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
                                 fontWeight: FontWeight.w700,
+                                fontSize: 18,
+                                color: primaryColor,
                               ),
                             ),
                           ),
-                      ],
-                    ),
-                  ),
-                );
-              },
+                        ),
+                        title: Text(
+                          conversation['name'],
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                            color: textPrimaryColor,
+                          ),
+                        ),
+                        subtitle: Text(
+                          conversation['lastMessage'],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: textSecondaryColor,
+                          ),
+                        ),
+                        trailing: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              conversation['time'],
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: textSecondaryColor,
+                              ),
+                            ),
+                            if (conversation['unread'] > 0)
+                              Container(
+                                margin: const EdgeInsets.only(top: 6),
+                                padding: const EdgeInsets.all(6),
+                                decoration: const BoxDecoration(
+                                  color: primaryColor,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Text(
+                                  '${conversation['unread']}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
     );
   }
@@ -3410,129 +4342,473 @@ class _CallsPageState extends State<CallsPage> {
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(title: const Text('Calls'), elevation: 0),
-      body: ListView.builder(
-        itemCount: callHistory.length,
-        itemBuilder: (context, index) {
-          final call = callHistory[index];
-          return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: ListTile(
-              leading: Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: call['incoming']
-                      ? successColor.withOpacity(0.1)
-                      : primaryColor.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  call['incoming'] ? Icons.call_received : Icons.call_made,
-                  color: call['incoming'] ? successColor : primaryColor,
-                ),
-              ),
-              title: Text(
-                call['name'],
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
-                  color: textPrimaryColor,
-                ),
-              ),
-              subtitle: Text(
-                '${call['date']} • ${call['duration']}',
-                style: const TextStyle(fontSize: 13, color: textSecondaryColor),
-              ),
-              trailing: IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          VideoCallPage(tutorName: call['name']),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView.builder(
+            itemCount: callHistory.length,
+            itemBuilder: (context, index) {
+              final call = callHistory[index];
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: ListTile(
+                  leading: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: call['incoming']
+                          ? successColor.withOpacity(0.1)
+                          : primaryColor.withOpacity(0.1),
+                      shape: BoxShape.circle,
                     ),
-                  );
-                },
-                icon: const Icon(Icons.phone_outlined, color: primaryColor),
-              ),
-            ),
-          );
-        },
+                    child: Icon(
+                      call['incoming'] ? Icons.call_received : Icons.call_made,
+                      color: call['incoming'] ? successColor : primaryColor,
+                    ),
+                  ),
+                  title: Text(
+                    call['name'],
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      color: textPrimaryColor,
+                    ),
+                  ),
+                  subtitle: Text(
+                    '${call['date']} • ${call['duration']}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: textSecondaryColor,
+                    ),
+                  ),
+                  trailing: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              VideoCallPage(tutorName: call['name']),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.phone_outlined, color: primaryColor),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
 }
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  final String userRole;
+
+  const ProfilePage({super.key, this.userRole = 'student'});
 
   @override
   Widget build(BuildContext context) {
+    final isTutor = userRole == 'tutor';
+    final name = isTutor ? 'Juan Dela Cruz' : 'Maria Clara';
+    final details = isTutor
+        ? '4.9 ★  ·  142 sessions completed'
+        : 'BS Computer Science • 3rd Year';
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(title: const Text('Profile'), elevation: 0),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 32),
-            Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                color: primaryColor.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.person, size: 56, color: primaryColor),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'John Doe',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: textPrimaryColor,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Student',
-              style: TextStyle(
-                fontSize: 14,
-                color: textSecondaryColor,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 32),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 820),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: surfaceColor,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: borderColor),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 27,
+                            backgroundColor: const Color(0xFFE8ECFF),
+                            child: const Icon(
+                              Icons.person_outline,
+                              color: primaryColor,
+                              size: 28,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  name,
+                                  style: const TextStyle(
+                                    color: textPrimaryColor,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  details,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: textSecondaryColor,
+                                    fontSize: 10,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  isTutor ? 'Verified Tutor' : 'Student',
+                                  style: const TextStyle(
+                                    color: primaryColor,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Profile editing is not connected to an account service yet.',
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(
+                              Icons.edit_outlined,
+                              color: primaryColor,
+                              size: 19,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (isTutor) ...[
+                        const SizedBox(height: 14),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF2F4FF),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              const Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Available Payout',
+                                      style: TextStyle(
+                                        color: textSecondaryColor,
+                                        fontSize: 10,
+                                      ),
+                                    ),
+                                    SizedBox(height: 3),
+                                    Text(
+                                      '₱12,450.00',
+                                      style: TextStyle(
+                                        color: primaryDarkColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              OutlinedButton(
+                                onPressed: () {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Payouts are not connected to an account service yet.',
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: const Text('Withdraw'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 14),
+                      Row(
+                        children: isTutor
+                            ? [
+                                _buildMetric('98%', 'Response'),
+                                _buildMetric('4.9 ★', 'Rating'),
+                                _buildMetric('18h', 'Wkly Avg'),
+                              ]
+                            : [
+                                _buildMetric('18.5h', 'Learned'),
+                                _buildMetric('12', 'Sessions'),
+                                _buildMetric('98%', 'Attendance'),
+                              ],
+                      ),
+                    ],
+                  ),
+                ),
+                if (isTutor) ...[
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Subjects',
+                    style: TextStyle(
+                      color: textPrimaryColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 7,
+                    children: ['Calculus', 'Physics', 'Algebra']
+                        .map(
+                          (subject) => Chip(
+                            label: Text(subject),
+                            backgroundColor: const Color(0xFFE8ECFF),
+                            labelStyle: const TextStyle(
+                              color: primaryColor,
+                              fontSize: 10,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ] else ...[
+                  const SizedBox(height: 16),
+                  _buildStudyActivity(),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: surfaceColor,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(
+                          Icons.account_balance_wallet_outlined,
+                          color: primaryColor,
+                          size: 20,
+                        ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'GCash •••• 4821',
+                                style: TextStyle(
+                                  color: textPrimaryColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                'Default payment method',
+                                style: TextStyle(
+                                  color: textSecondaryColor,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          'Manage',
+                          style: TextStyle(
+                            color: primaryColor,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 18),
+                Text(
+                  isTutor ? 'Workspace Settings' : 'Preferences',
+                  style: const TextStyle(
+                    color: textPrimaryColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _buildProfileMenuItem(
+                  context,
+                  Icons.person_outline,
+                  'Edit Profile',
+                ),
+                _buildProfileMenuItem(
+                  context,
+                  Icons.dark_mode_outlined,
+                  'Dark Mode',
+                ),
+                if (isTutor)
                   _buildProfileMenuItem(
                     context,
-                    Icons.person_outline,
-                    'Edit Profile',
-                  ),
+                    Icons.account_balance_wallet_outlined,
+                    'Payout & Availability',
+                  )
+                else
                   _buildProfileMenuItem(
                     context,
                     Icons.settings_outlined,
-                    'Settings',
+                    'Account Settings',
                   ),
-                  _buildProfileMenuItem(
-                    context,
-                    Icons.help_outline,
-                    'Help & Support',
-                  ),
-                  _buildProfileMenuItem(
-                    context,
-                    Icons.logout_outlined,
-                    'Logout',
-                    isLogout: true,
-                  ),
-                ],
-              ),
+                _buildProfileMenuItem(
+                  context,
+                  Icons.help_outline,
+                  'Help & Support',
+                ),
+                _buildProfileMenuItem(
+                  context,
+                  Icons.logout_outlined,
+                  'Logout',
+                  isLogout: true,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildMetric(String value, String label) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: const TextStyle(
+              color: primaryDarkColor,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: textSecondaryColor, fontSize: 9),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStudyActivity() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Weekly Study Activity',
+                style: TextStyle(
+                  color: textPrimaryColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                '4.5 hrs total',
+                style: TextStyle(color: textSecondaryColor, fontSize: 10),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 60,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final value in [0.35, 0.55, 0.9, 0.5, 0.65, 0.25, 0.2])
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: FractionallySizedBox(
+                        heightFactor: value,
+                        alignment: Alignment.bottomCenter,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: value == 0.9
+                                ? primaryColor
+                                : const Color(0xFFE8ECF8),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 5),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Text(
+                'M',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'T',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'W',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'T',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'F',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'S',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+              Text(
+                'S',
+                style: TextStyle(fontSize: 9, color: textSecondaryColor),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -3545,38 +4821,41 @@ class ProfilePage extends StatelessWidget {
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+      child: Material(
         color: surfaceColor,
-        border: Border.all(color: borderColor),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ListTile(
-        onTap: isLogout
-            ? () {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => const LoginPage()),
-                  (route) => false,
-                );
-              }
-            : null,
-        leading: Icon(
-          icon,
-          color: isLogout ? Colors.red : primaryColor,
-          size: 22,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: borderColor),
+          borderRadius: BorderRadius.circular(12),
         ),
-        title: Text(
-          label,
-          style: TextStyle(
-            color: isLogout ? Colors.red : textPrimaryColor,
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          onTap: isLogout
+              ? () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => const LoginPage()),
+                    (route) => false,
+                  );
+                }
+              : null,
+          leading: Icon(
+            icon,
+            color: isLogout ? Colors.red : primaryColor,
+            size: 22,
           ),
-        ),
-        trailing: Icon(
-          Icons.arrow_forward_ios,
-          size: 16,
-          color: textSecondaryColor,
+          title: Text(
+            label,
+            style: TextStyle(
+              color: isLogout ? Colors.red : textPrimaryColor,
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
+            ),
+          ),
+          trailing: Icon(
+            Icons.arrow_forward_ios,
+            size: 16,
+            color: textSecondaryColor,
+          ),
         ),
       ),
     );
@@ -3955,7 +5234,7 @@ class _StudentSignupPageState extends State<StudentSignupPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -3991,12 +5270,7 @@ class _StudentSignupPageState extends State<StudentSignupPage> {
                 Row(
                   children: [
                     _buildProgressDot(true),
-                    Expanded(
-                      child: Container(
-                        height: 4,
-                        color: const Color(0xFF004B8D),
-                      ),
-                    ),
+                    Expanded(child: Container(height: 4, color: primaryColor)),
                     _buildProgressDot(false),
                   ],
                 ),
@@ -4164,7 +5438,7 @@ class _StudentSignupPageState extends State<StudentSignupPage> {
                                 }
                               : null,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF004B8D),
+                            backgroundColor: primaryColor,
                             disabledBackgroundColor: Colors.grey[300],
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -4214,7 +5488,7 @@ class _StudentSignupPageState extends State<StudentSignupPage> {
       width: 16,
       height: 16,
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF004B8D) : Colors.grey[300],
+        color: isActive ? primaryColor : Colors.grey[300],
         shape: BoxShape.circle,
       ),
     );
@@ -4347,7 +5621,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -4383,12 +5657,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                 Row(
                   children: [
                     _buildProgressDot(true),
-                    Expanded(
-                      child: Container(
-                        height: 4,
-                        color: const Color(0xFF004B8D),
-                      ),
-                    ),
+                    Expanded(child: Container(height: 4, color: primaryColor)),
                     _buildProgressDot(true),
                   ],
                 ),
@@ -4441,7 +5710,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                               child: const Text(
                                 'Upload profile photo',
                                 style: TextStyle(
-                                  color: Color(0xFF004B8D),
+                                  color: primaryColor,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -4511,7 +5780,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF004B8D),
+                            backgroundColor: primaryColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -4568,7 +5837,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
       width: 16,
       height: 16,
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF004B8D) : Colors.grey[300],
+        color: isActive ? primaryColor : Colors.grey[300],
         shape: BoxShape.circle,
       ),
     );
@@ -4673,7 +5942,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -4823,7 +6092,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
                           child: Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF004B8D),
+                              color: primaryColor,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(Icons.add, color: Colors.white),
@@ -4845,9 +6114,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
                             ),
                             decoration: BoxDecoration(
                               color: Colors.blue[50],
-                              border: Border.all(
-                                color: const Color(0xFF004B8D),
-                              ),
+                              border: Border.all(color: primaryColor),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Row(
@@ -4860,7 +6127,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
                                   child: const Icon(
                                     Icons.close,
                                     size: 16,
-                                    color: Color(0xFF004B8D),
+                                    color: primaryColor,
                                   ),
                                 ),
                               ],
@@ -4894,7 +6161,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF004B8D),
+                          backgroundColor: primaryColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -4941,7 +6208,7 @@ class _AcademicBackgroundPageState extends State<AcademicBackgroundPage> {
       width: 16,
       height: 16,
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF004B8D) : Colors.grey[300],
+        color: isActive ? primaryColor : Colors.grey[300],
         shape: BoxShape.circle,
       ),
     );
@@ -5023,7 +6290,7 @@ class _WeeklyAvailabilityPageState extends State<WeeklyAvailabilityPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -5103,7 +6370,7 @@ class _WeeklyAvailabilityPageState extends State<WeeklyAvailabilityPage> {
                                   selectedDays[day] = value ?? false;
                                 });
                               },
-                              activeColor: const Color(0xFF004B8D),
+                              activeColor: primaryColor,
                             ),
                             Text(
                               day,
@@ -5194,11 +6461,7 @@ class _WeeklyAvailabilityPageState extends State<WeeklyAvailabilityPage> {
                     ),
                     child: const Row(
                       children: [
-                        Icon(
-                          Icons.info_outline,
-                          color: Color(0xFF004B8D),
-                          size: 18,
-                        ),
+                        Icon(Icons.info_outline, color: primaryColor, size: 18),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -5236,7 +6499,7 @@ class _WeeklyAvailabilityPageState extends State<WeeklyAvailabilityPage> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF004B8D),
+                        backgroundColor: primaryColor,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -5282,7 +6545,7 @@ class _WeeklyAvailabilityPageState extends State<WeeklyAvailabilityPage> {
       width: 16,
       height: 16,
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF004B8D) : Colors.grey[300],
+        color: isActive ? primaryColor : Colors.grey[300],
         shape: BoxShape.circle,
       ),
     );
@@ -5318,7 +6581,7 @@ class _ApplicationStatusPageState extends State<ApplicationStatusPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -5380,7 +6643,7 @@ class _ApplicationStatusPageState extends State<ApplicationStatusPage> {
                       "This usually takes 1-3 business days",
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF004B8D),
+                        color: primaryColor,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -5488,7 +6751,7 @@ class ApprovalPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF004B8D),
+        backgroundColor: primaryColor,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -5592,7 +6855,7 @@ class ApprovalPage extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF004B8D),
+                    backgroundColor: primaryColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -5636,7 +6899,7 @@ class ApprovalPage extends StatelessWidget {
               color: Colors.blue[50],
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: const Color(0xFF004B8D), size: 28),
+            child: Icon(icon, color: primaryColor, size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(
