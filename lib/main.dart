@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 // Professional Color Scheme
-const Color primaryColor = Color(0xFF2563EB); // Modern Blue
-const Color primaryDarkColor = Color(0xFF1E40AF); // Darker Blue
-const Color accentColor = Color(0xFF7C3AED); // Purple Accent
+const Color primaryColor = Color(0xFF004B8D); // LinkED Blue
+const Color primaryDarkColor = Color(0xFF003766); // Dark LinkED Blue
+const Color accentColor = Color(0xFF007A78); // Teal Accent
 const Color successColor = Color(0xFF059669); // Green
 const Color warningColor = Color(0xFFF59E0B); // Amber
 const Color backgroundColor = Color(0xFFF9FAFB); // Light Gray
@@ -351,8 +351,7 @@ class GetStartedPage extends StatelessWidget {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) =>
-                                      const RoleSelectionPage(),
+                                  builder: (context) => const LoginPage(),
                                 ),
                               );
                             },
@@ -1597,8 +1596,7 @@ class RoleSelectionPage extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              const LoginPage(userRole: 'student'),
+                          builder: (context) => const LoginPage(),
                         ),
                       );
                     },
@@ -1673,8 +1671,7 @@ class RoleSelectionPage extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              const LoginPage(userRole: 'tutor'),
+                          builder: (context) => const LoginPage(),
                         ),
                       );
                     },
@@ -1772,9 +1769,7 @@ class RoleSelectionPage extends StatelessWidget {
 }
 
 class LoginPage extends StatefulWidget {
-  final String? userRole;
-
-  const LoginPage({super.key, this.userRole});
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -1785,7 +1780,6 @@ class _LoginPageState extends State<LoginPage> {
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _rememberMe = false;
-  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -1796,295 +1790,500 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Header Section
-            Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [primaryColor, primaryDarkColor],
+    const loginPrimary = primaryColor;
+    const loginBackground = backgroundColor;
+    const loginTextPrimary = textPrimaryColor;
+    const loginTextSecondary = textSecondaryColor;
+    const loginBorder = borderColor;
+    const loginHint = textSecondaryColor;
+    final parentTheme = Theme.of(context);
+    final loginTheme = parentTheme.copyWith(
+      colorScheme: parentTheme.colorScheme.copyWith(
+        primary: loginPrimary,
+        onPrimary: Colors.white,
+        secondary: accentColor,
+        onSecondary: Colors.white,
+        surface: surfaceColor,
+        onSurface: loginTextPrimary,
+        onSurfaceVariant: loginTextSecondary,
+        outline: loginBorder,
+      ),
+      inputDecorationTheme: parentTheme.inputDecorationTheme.copyWith(
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(11)),
+          borderSide: BorderSide(color: loginBorder),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(11)),
+          borderSide: BorderSide(color: loginBorder),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(11)),
+          borderSide: BorderSide(color: loginPrimary, width: 1.5),
+        ),
+        hintStyle: const TextStyle(color: loginHint),
+        labelStyle: const TextStyle(color: loginTextSecondary),
+      ),
+    );
+    return Theme(
+      data: loginTheme,
+      child: Scaffold(
+        backgroundColor: loginBackground,
+        body: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              Container(
+                key: const ValueKey("login-header"),
+                width: double.infinity,
+                height: 181,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [loginPrimary, primaryDarkColor],
+                  ),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(24),
+                    bottomRight: Radius.circular(24),
+                  ),
+                ),
+                padding: const EdgeInsets.only(top: 36, bottom: 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(
+                        Icons.school,
+                        color: loginPrimary,
+                        size: 30,
+                      ),
+                    ),
+                    const SizedBox(height: 17),
+                    const Text(
+                      "LearnNow",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
+                        height: 1,
+                      ),
+                    ),
+                    const Text(
+                      "Welcome Back",
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
+                  ],
                 ),
               ),
-              padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 20),
-              child: Column(
-                children: [
-                  Container(
-                    width: 100,
-                    height: 100,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.95),
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 20,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.school,
-                      color: primaryColor,
-                      size: 60,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const Text(
-                    "LearnNow",
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    "Welcome Back",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Form Section
-            Padding(
-              padding: const EdgeInsets.all(28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Sign In",
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: textPrimaryColor,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    "Access your account to continue learning",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: textSecondaryColor,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-
-                  // Email Field
-                  const Text(
-                    "Email Address",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: textPrimaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      hintText: "you@example.com",
-                      prefixIcon: const Icon(
-                        Icons.email_outlined,
-                        color: primaryColor,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Password Field
-                  const Text(
-                    "Password",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: textPrimaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _passwordController,
-                    obscureText: _obscurePassword,
-                    decoration: InputDecoration(
-                      hintText: "••••••••",
-                      prefixIcon: const Icon(
-                        Icons.lock_outlined,
-                        color: primaryColor,
-                        size: 20,
-                      ),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscurePassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          color: textSecondaryColor,
-                          size: 20,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _obscurePassword = !_obscurePassword;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Remember Me & Forgot Password
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const SizedBox(height: 28),
+                      const Text(
+                        "Sign In",
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          color: loginTextPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        "Access your account to continue learning or teaching.",
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: loginTextSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        key: const ValueKey("login-role-notice"),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE5EDF3),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.info_outline,
+                              color: loginPrimary,
+                              size: 17,
+                            ),
+                            SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                "One sign-in — we automatically identify your Student or Tutor account.",
+                                maxLines: 2,
+                                overflow: TextOverflow.clip,
+                                style: TextStyle(
+                                  color: loginPrimary,
+                                  fontSize: 10,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      const Text(
+                        "Email Address",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: loginTextPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 0),
+                      TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          hintText: "you@example.com",
+                          hintStyle: const TextStyle(color: loginHint),
+                          prefixIcon: const Icon(
+                            Icons.email_outlined,
+                            color: loginPrimary,
+                            size: 18,
+                          ),
+                          isDense: true,
+                          prefixIconConstraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 40,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          filled: true,
+                          fillColor: Colors.white,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(11),
+                            borderSide: const BorderSide(color: loginBorder),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(11),
+                            borderSide: const BorderSide(
+                              color: loginPrimary,
+                              width: 1.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      const Text(
+                        "Password",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: loginTextPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      TextField(
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        decoration: InputDecoration(
+                          hintText: "Enter your password",
+                          hintStyle: const TextStyle(color: loginHint),
+                          prefixIcon: const Icon(
+                            Icons.lock_outline,
+                            color: loginPrimary,
+                            size: 18,
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              color: loginTextSecondary,
+                              size: 20,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
+                            },
+                            constraints: const BoxConstraints.tightFor(
+                              width: 40,
+                              height: 40,
+                            ),
+                            padding: EdgeInsets.zero,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          isDense: true,
+                          prefixIconConstraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 40,
+                          ),
+                          suffixIconConstraints: const BoxConstraints(
+                            minWidth: 36,
+                            minHeight: 40,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          filled: true,
+                          fillColor: Colors.white,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(11),
+                            borderSide: const BorderSide(color: loginBorder),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(11),
+                            borderSide: const BorderSide(
+                              color: loginPrimary,
+                              width: 1.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 9),
+
+                      // Remember Me & Forgot Password
                       Row(
                         children: [
-                          Checkbox(
-                            value: _rememberMe,
-                            onChanged: (value) {
-                              setState(() => _rememberMe = value ?? false);
-                            },
-                            activeColor: primaryColor,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Checkbox(
+                                value: _rememberMe,
+                                visualDensity: const VisualDensity(
+                                  horizontal: -3,
+                                  vertical: -3,
+                                ),
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                onChanged: (value) {
+                                  setState(() => _rememberMe = value ?? false);
+                                },
+                                activeColor: loginPrimary,
+                                side: const BorderSide(color: loginBorder),
+                              ),
+                              const Text(
+                                "Remember me",
+                                softWrap: false,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: loginTextSecondary,
+                                ),
+                              ),
+                            ],
                           ),
-                          const Text(
-                            "Remember me",
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: textSecondaryColor,
+                          const Spacer(),
+                          SizedBox(
+                            width: 120,
+                            child: TextButton(
+                              onPressed: () {
+                                final resetEmailController =
+                                    TextEditingController(
+                                      text: _emailController.text,
+                                    );
+                                showDialog<void>(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return AlertDialog(
+                                      title: const Text("Reset password"),
+                                      content: TextField(
+                                        controller: resetEmailController,
+                                        keyboardType:
+                                            TextInputType.emailAddress,
+                                        decoration: const InputDecoration(
+                                          labelText: "Email address",
+                                        ),
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(dialogContext),
+                                          child: const Text("Cancel"),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            final email = resetEmailController
+                                                .text
+                                                .trim();
+                                            if (!email.contains("@") ||
+                                                !email.contains(".")) {
+                                              ScaffoldMessenger.of(
+                                                dialogContext,
+                                              ).showSnackBar(
+                                                const SnackBar(
+                                                  content: Text(
+                                                    "Enter a valid email address",
+                                                  ),
+                                                ),
+                                              );
+                                              return;
+                                            }
+                                            Navigator.pop(dialogContext);
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              const SnackBar(
+                                                content: Text(
+                                                  "If this account exists, reset instructions have been sent",
+                                                ),
+                                                backgroundColor: loginPrimary,
+                                              ),
+                                            );
+                                          },
+                                          child: const Text("Send link"),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ).whenComplete(resetEmailController.dispose);
+                              },
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: const Size(0, 32),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: const Text(
+                                "Forgot Password?",
+                                softWrap: false,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: loginPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      TextButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                "Password reset feature coming soon",
-                              ),
+                      const SizedBox(height: 8),
+
+                      // Log In Button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 41,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            final email = _emailController.text.trim();
+                            final password = _passwordController.text;
+                            if (email.isEmpty || password.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text("Please fill all fields"),
+                                ),
+                              );
+                            } else if (!email.contains("@") ||
+                                !email.contains(".")) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text("Enter a valid email address"),
+                                ),
+                              );
+                            } else if (password.length < 6) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    "Password must be at least 6 characters",
+                                  ),
+                                ),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    "Login is not connected to an account service yet. Connect authentication to identify your role.",
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: loginPrimary,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                          );
-                        },
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                        child: const Text(
-                          "Forgot Password?",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: primaryColor,
-                            fontWeight: FontWeight.w600,
                           ),
+                          child: const Text("Sign In"),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 32),
+                      const SizedBox(height: 27),
 
-                  // Log In Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _isLoading
-                          ? null
-                          : () {
-                              if (_emailController.text.isEmpty ||
-                                  _passwordController.text.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text("Please fill all fields"),
+                      // Sign Up Link
+                      Center(
+                        child: SizedBox(
+                          width: 180,
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 130,
+                                child: const Text(
+                                  "Don't have an account? ",
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: loginTextSecondary,
                                   ),
-                                );
-                              } else {
-                                setState(() => _isLoading = true);
-                                Future.delayed(const Duration(seconds: 2), () {
-                                  setState(() => _isLoading = false);
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text("Login successful!"),
-                                      backgroundColor: successColor,
-                                    ),
-                                  );
-                                  // Navigate to Dashboard with the selected role
-                                  Navigator.pushAndRemoveUntil(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => Dashboard(
-                                        userName: _emailController.text.split(
-                                          '@',
-                                        )[0],
-                                        userRole: widget.userRole ?? 'student',
-                                      ),
-                                    ),
-                                    (route) => false,
-                                  );
-                                });
-                              }
-                            },
-                      child: _isLoading
-                          ? SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  Colors.grey[600]!,
                                 ),
                               ),
-                            )
-                          : const Text("Sign In"),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  // Sign Up Link
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text(
-                        "Don't have an account? ",
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: textSecondaryColor,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const GetStartedPage(),
-                            ),
-                            (route) => false,
-                          );
-                        },
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                        child: const Text(
-                          "Sign Up",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: primaryColor,
-                            fontWeight: FontWeight.w600,
+                              SizedBox(
+                                width: 50,
+                                child: TextButton(
+                                  onPressed: () {
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const GetStartedPage(),
+                                      ),
+                                      (route) => false,
+                                    );
+                                  },
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                    minimumSize: const Size(0, 32),
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  child: const Text(
+                                    "Sign Up",
+                                    softWrap: false,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: loginPrimary,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
+                      const SizedBox(height: 12),
                     ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -2429,12 +2628,16 @@ class HomePage extends StatelessWidget {
                       height: 36,
                       child: ElevatedButton(
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Viewing profile for ${tutor['name']}',
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => TutorProfilePage(
+                                name: tutor['name'] as String,
+                                role: tutor['role'] as String,
+                                subjects: subjects,
+                                rating: tutor['rating'] as double,
+                                price: tutor['price'] as String,
                               ),
-                              backgroundColor: successColor,
                             ),
                           );
                         },
@@ -2460,6 +2663,129 @@ class HomePage extends StatelessWidget {
   }
 }
 
+class TutorProfilePage extends StatelessWidget {
+  final String name;
+  final String role;
+  final List<String> subjects;
+  final double rating;
+  final String price;
+
+  const TutorProfilePage({
+    super.key,
+    required this.name,
+    required this.role,
+    required this.subjects,
+    required this.rating,
+    required this.price,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Tutor Profile")),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 48,
+                    backgroundColor: primaryColor.withOpacity(0.12),
+                    child: const Icon(
+                      Icons.person,
+                      size: 52,
+                      color: primaryColor,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(role, style: const TextStyle(color: textSecondaryColor)),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.star_rounded, color: warningColor),
+                      const SizedBox(width: 4),
+                      Text(
+                        rating.toString(),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              "Subjects",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: subjects
+                  .map(
+                    (subject) => Chip(
+                      label: Text(subject),
+                      backgroundColor: primaryColor.withOpacity(0.08),
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              "About",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              "$name is an experienced tutor offering personalized lessons in ${subjects.join(', ')}.",
+              style: const TextStyle(color: textSecondaryColor, height: 1.5),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    "$price/hr",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ChatPage(chatWith: name),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.message_outlined),
+                  label: const Text("Message"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // Search Page for Students
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -2470,6 +2796,24 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final _searchController = TextEditingController();
+  final Set<String> _selectedFilters = {};
+
+  final List<Map<String, Object>> _tutors = const [
+    {'name': 'David Lim', 'subject': 'Accounting', 'rating': 4.5, 'price': 300},
+    {
+      'name': 'Maria Santos',
+      'subject': 'Mathematics',
+      'rating': 4.8,
+      'price': 280,
+    },
+    {
+      'name': 'Juan Dela Cruz',
+      'subject': 'English',
+      'rating': 4.9,
+      'price': 250,
+    },
+    {'name': 'Ana Garcia', 'subject': 'Science', 'rating': 4.7, 'price': 270},
+  ];
 
   @override
   void dispose() {
@@ -2479,6 +2823,24 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
+    final query = _searchController.text.trim().toLowerCase();
+    final results = _tutors.where((tutor) {
+      final matchesQuery =
+          query.isEmpty ||
+          (tutor['name'] as String).toLowerCase().contains(query) ||
+          (tutor['subject'] as String).toLowerCase().contains(query);
+      final matchesRating =
+          !_selectedFilters.contains('Highly Rated') ||
+          (tutor['rating'] as double) >= 4.7;
+      final matchesBudget =
+          !_selectedFilters.contains('Budget-Friendly') ||
+          (tutor['price'] as int) <= 280;
+      final matchesExpert =
+          !_selectedFilters.contains('Expert') ||
+          (tutor['rating'] as double) >= 4.8;
+      return matchesQuery && matchesRating && matchesBudget && matchesExpert;
+    }).toList();
+
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(title: const Text('Search Tutors'), elevation: 0),
@@ -2524,7 +2886,6 @@ class _SearchPageState extends State<SearchPage> {
                 runSpacing: 8,
                 children: [
                   _buildFilterChip('Highly Rated'),
-                  _buildFilterChip('Available Now'),
                   _buildFilterChip('Budget-Friendly'),
                   _buildFilterChip('Expert'),
                 ],
@@ -2532,7 +2893,7 @@ class _SearchPageState extends State<SearchPage> {
               const SizedBox(height: 24),
               // Results
               const Text(
-                'Popular Subjects',
+                'Tutors',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -2540,14 +2901,17 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
               const SizedBox(height: 12),
-              ...[
-                'Mathematics',
-                'English',
-                'Science',
-                'Biology',
-                'Chemistry',
-                'Physics',
-              ].map((subject) {
+              if (results.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: Center(
+                    child: Text(
+                      "No tutors match your search",
+                      style: TextStyle(color: textSecondaryColor),
+                    ),
+                  ),
+                ),
+              ...results.map((tutor) {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Container(
@@ -2560,13 +2924,26 @@ class _SearchPageState extends State<SearchPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          subject,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: textPrimaryColor,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              tutor['name'] as String,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: textPrimaryColor,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              "${tutor['subject']}  •  ${tutor['rating']}  •  ₱${tutor['price']}/hr",
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: textSecondaryColor,
+                              ),
+                            ),
+                          ],
                         ),
                         const Icon(
                           Icons.arrow_forward_ios,
@@ -2588,7 +2965,16 @@ class _SearchPageState extends State<SearchPage> {
   Widget _buildFilterChip(String label) {
     return FilterChip(
       label: Text(label),
-      onSelected: (value) {},
+      selected: _selectedFilters.contains(label),
+      onSelected: (value) {
+        setState(() {
+          if (value) {
+            _selectedFilters.add(label);
+          } else {
+            _selectedFilters.remove(label);
+          }
+        });
+      },
       backgroundColor: surfaceColor,
       side: const BorderSide(color: borderColor),
       labelStyle: const TextStyle(
@@ -3167,12 +3553,9 @@ class ProfilePage extends StatelessWidget {
       child: ListTile(
         onTap: isLogout
             ? () {
-                // Navigate to RoleSelectionPage on logout
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const RoleSelectionPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
                   (route) => false,
                 );
               }
